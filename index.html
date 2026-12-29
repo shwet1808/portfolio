@@ -1,53 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shwet Kumar — Full Stack Developer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0e1a'/%3E%3Ctext x='50%25' y='62%25' font-family='system-ui' font-weight='700' font-size='44' fill='%23d4a853' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e11'/%3E%3Cpath d='M16 21l11 11-11 11' fill='none' stroke='%233fb950' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 43h15' stroke='%23e6edf3' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <meta name="description" content="Portfolio of Shwet Kumar — Full Stack Developer specializing in React, Node.js, and modern web applications.">
+  <meta name="theme-color" content="#0b0e11">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bg: 'var(--bg)', surface: 'var(--surface)', 'surface-raised': 'var(--surface-raised)',
-            border: 'var(--border)', text: 'var(--text)', 'text-secondary': 'var(--text-secondary)',
-            accent: 'var(--accent)', 'accent-dim': 'var(--accent-dim)',
-          },
-          fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            body: ['"Inter"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = 'dark';
+      try {
+        if (localStorage.getItem('theme') === 'light') theme = 'light';
+      } catch (e) {}
+      root.dataset.theme = theme;
+    })();
   </script>
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-bg text-text font-body antialiased selection:bg-accent/20 selection:text-text">
+
+<body>
 
   <!-- Header -->
-  <header id="tabbar" class="fixed top-0 inset-x-0 z-50 bg-bg/80 backdrop-blur-xl border-b border-border">
-    <div class="max-w-6xl mx-auto flex items-center justify-between h-16 px-6">
-      <a href="#home" class="flex items-center gap-2.5 font-display font-bold text-lg">
-        <span class="w-8 h-8 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-sm">SK</span>
-        <span class="hidden sm:inline">Shwet Kumar</span>
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Shwet Kumar — Home">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span class="brand-name">Shwet Kumar</span>
       </a>
 
-      <button id="mobile-menu-trigger" class="sm:hidden p-2 text-text-secondary hover:text-accent transition-colors" aria-label="Toggle menu">
-        <i data-lucide="menu" class="w-5 h-5"></i>
-      </button>
-
-      <nav class="hidden sm:flex items-center gap-7" id="tabnav">
+      <nav class="nav-desktop" id="tabnav" aria-label="Primary">
         <a href="#home" data-tab="home" class="nav-link active-nav">Home</a>
         <a href="#about" data-tab="about" class="nav-link">About</a>
         <a href="#skills" data-tab="skills" class="nav-link">Skills</a>
@@ -56,267 +46,311 @@
         <a href="#contact" data-tab="contact" class="nav-link">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button id="theme-toggle" class="p-2 rounded-lg border border-border text-text-secondary hover:text-accent hover:border-accent/30 transition-all" aria-label="Toggle theme">
-          <i data-lucide="sun" class="w-4 h-4"></i>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+        </button>
+
+        <button id="mobile-menu-trigger" class="menu-trigger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-dropdown">
+          <i data-lucide="menu"></i>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Mobile Nav -->
-  <div id="mobile-dropdown" class="fixed top-16 inset-x-0 z-40 bg-surface/95 backdrop-blur-xl border-b border-border opacity-0 pointer-events-none -translate-y-2 transition-all duration-300">
-    <nav class="flex flex-col p-4 text-sm">
-      <a href="#home" class="mobile-nav-link flex items-center gap-3 text-text-secondary hover:text-accent py-3"><i data-lucide="home" class="w-4 h-4"></i>Home</a>
-      <a href="#about" class="mobile-nav-link flex items-center gap-3 text-text-secondary hover:text-accent py-3"><i data-lucide="user" class="w-4 h-4"></i>About</a>
-      <a href="#skills" class="mobile-nav-link flex items-center gap-3 text-text-secondary hover:text-accent py-3"><i data-lucide="layers" class="w-4 h-4"></i>Skills</a>
-      <a href="#projects" class="mobile-nav-link flex items-center gap-3 text-text-secondary hover:text-accent py-3"><i data-lucide="briefcase" class="w-4 h-4"></i>Projects</a>
-      <a href="#education" class="mobile-nav-link flex items-center gap-3 text-text-secondary hover:text-accent py-3"><i data-lucide="graduation-cap" class="w-4 h-4"></i>Education</a>
-      <a href="#contact" class="mobile-nav-link flex items-center gap-3 text-text-secondary hover:text-accent py-3"><i data-lucide="mail" class="w-4 h-4"></i>Contact</a>
+  <div id="mobile-dropdown" class="mobile-menu">
+    <nav class="container mobile-nav" aria-label="Mobile">
+      <a href="#home" class="mobile-nav-link"><span class="mobile-nav-index">01</span>Home</a>
+      <a href="#about" class="mobile-nav-link"><span class="mobile-nav-index">02</span>About</a>
+      <a href="#skills" class="mobile-nav-link"><span class="mobile-nav-index">03</span>Skills</a>
+      <a href="#projects" class="mobile-nav-link"><span class="mobile-nav-index">04</span>Projects</a>
+      <a href="#education" class="mobile-nav-link"><span class="mobile-nav-index">05</span>Education</a>
+      <a href="#contact" class="mobile-nav-link"><span class="mobile-nav-index">06</span>Contact</a>
     </nav>
   </div>
 
-  <!-- Main Content -->
-  <main class="pt-16">
+  <main>
 
     <!-- Hero -->
-    <section id="home" class="min-h-[90vh] flex items-center relative overflow-hidden reveal">
-      <!-- Background orbs -->
-      <div class="hero-bg-orb w-[500px] h-[500px] bg-accent/5 top-[-10%] right-[-5%]"></div>
-      <div class="hero-bg-orb w-[400px] h-[400px] bg-amber-500/5 bottom-[-5%] left-[-5%]"></div>
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
 
-      <div class="max-w-6xl mx-auto w-full px-6 relative z-10">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-mono mb-6">
-            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-            Available for opportunities
-          </div>
+          <article class="hero-intro reveal">
+            <div class="hero-intro-top">
+              <div class="hero-meta">
+                <p class="availability">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Available for opportunities
+                </p>
+                <span class="hero-path" aria-hidden="true">~/shwet-kumar</span>
+              </div>
 
-          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight mb-6">
-            Hi, I'm <span class="text-accent">Shwet</span>.<br>
-            I build things<br>for the web.
-          </h1>
+              <p class="hero-kicker" aria-hidden="true"><span class="hero-prompt">$</span> whoami</p>
 
-          <p class="text-lg sm:text-xl text-text-secondary max-w-xl mb-10 leading-relaxed">
-            <span id="typed-text"></span><span class="cursor">&nbsp;</span>
-          </p>
+              <h1 class="hero-title">
+                Hi, I'm Shwet.<br>
+                I build things<br>
+                <em>for the web.</em>
+              </h1>
 
-          <div class="flex flex-wrap gap-3 mb-12">
-            <a href="#projects" class="btn-primary">
-              <i data-lucide="briefcase" class="w-4 h-4"></i> View Work
-            </a>
-            <a href="#contact" class="btn-outline">
-              <i data-lucide="mail" class="w-4 h-4"></i> Say Hello
-            </a>
-          </div>
+              <p class="hero-lede">
+                Full stack developer building with React, Node.js and MySQL — focused on clean UI, real APIs and scalable systems.
+              </p>
 
-          <div class="flex items-center gap-6 text-text-secondary">
-            <a href="https://github.com/shwet1808" target="_blank" rel="noopener" class="hover:text-accent transition-colors" aria-label="GitHub">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/shwet-kumar-518b52339/" target="_blank" rel="noopener" class="hover:text-accent transition-colors" aria-label="LinkedIn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            </a>
-            <a href="mailto:shwetkumar29@gmail.com" class="hover:text-accent transition-colors" aria-label="Email">
-              <i data-lucide="mail" class="w-5 h-5"></i>
-            </a>
-            <span class="w-px h-4 bg-border"></span>
-            <span class="font-mono text-xs flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>Patna, India
-            </span>
-          </div>
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-solid">
+                  View Work <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+                </a>
+                <a href="#contact" class="btn btn-line">
+                  Say Hello <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-foot">
+              <div class="hero-socials">
+                <a href="https://github.com/shwet1808" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/shwet-kumar-518b52339/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="mailto:shwetkumar29@gmail.com" class="social-link" aria-label="Email">
+                  <i data-lucide="mail" aria-hidden="true"></i>
+                  <span>Email</span>
+                </a>
+              </div>
+              <span class="hero-loc">
+                <i data-lucide="map-pin" aria-hidden="true"></i>Patna, India
+              </span>
+            </div>
+          </article>
+
+          <aside class="hero-bento" aria-label="Quick facts">
+            <div class="tile tile-monogram reveal">
+              <div class="terminal-bar" aria-hidden="true">
+                <span class="terminal-dots"><i></i><i></i><i></i></span>
+                <span class="terminal-title">shwet@portfolio:~</span>
+              </div>
+              <div class="terminal-body">
+                <p class="terminal-cmd" aria-hidden="true"><span class="terminal-prompt">$</span> whoami</p>
+                <span class="monogram" aria-hidden="true">SK<span>.</span><i class="monogram-cursor"></i></span>
+                <div class="terminal-meta">
+                  <span class="tile-label">Full Stack Developer</span>
+                  <span class="monogram-meta">Patna, Bihar, India</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tile tile-focus reveal">
+              <span class="tile-label">Focus</span>
+              <p class="tile-value">Full Stack Development</p>
+            </div>
+
+            <div class="tile tile-stack reveal">
+              <span class="tile-label">Core stack</span>
+              <p class="tile-value">React.js, Node.js &amp; MySQL</p>
+            </div>
+
+            <div class="tile tile-edu reveal">
+              <span class="tile-label">Currently</span>
+              <div>
+                <p class="tile-value">M.Sc. Computer Science <span class="tile-sub">(Data Analytics)</span></p>
+                <p class="tile-note">Pondicherry University</p>
+              </div>
+            </div>
+          </aside>
+
         </div>
       </div>
-
-      <a href="#about" class="scroll-hint" aria-label="Scroll down">
-        <i data-lucide="chevron-down" class="w-5 h-5"></i>
-      </a>
     </section>
 
     <!-- About -->
-    <section id="about" class="section reveal">
-      <div class="max-w-6xl mx-auto px-6">
-        <span class="section-label">About</span>
-        <h2 class="section-title mb-8">A little bit about me</h2>
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 — About</span>
+          <h2 class="section-title">A little bit <em>about</em> me</h2>
+        </div>
 
-        <div class="card p-6 md:p-10">
-          <div class="grid md:grid-cols-[1fr_260px] gap-8 items-start">
-            <div class="space-y-4">
-              <p class="text-lg leading-relaxed text-text/90">
-                I'm a full stack developer with a strong foundation in <span class="highlight">React.js</span>, <span class="highlight">Node.js</span>, and <span class="highlight">MySQL</span>. I enjoy building complete web applications — from pixel-perfect frontends to robust backend APIs with authentication and database design.
-              </p>
-              <p class="text-base leading-relaxed text-text-secondary">
-                Currently pursuing my M.Sc. in Computer Science while actively building and deploying projects. I'm drawn to clean architecture, scalable systems, and interfaces that feel effortless to use.
-              </p>
-            </div>
-
-            <div class="bg-surface-raised rounded-xl border border-border p-5 space-y-4">
-              <div class="flex items-start gap-3">
-                <i data-lucide="map-pin" class="w-4 h-4 text-accent mt-0.5"></i>
-                <div>
-                  <div class="text-xs text-text-secondary uppercase tracking-wider mb-0.5">Location</div>
-                  <div class="text-sm">Patna, Bihar</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <i data-lucide="graduation-cap" class="w-4 h-4 text-accent mt-0.5"></i>
-                <div>
-                  <div class="text-xs text-text-secondary uppercase tracking-wider mb-0.5">Education</div>
-                  <div class="text-sm">M.Sc. CS (Data Analytics)</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <i data-lucide="code-2" class="w-4 h-4 text-accent mt-0.5"></i>
-                <div>
-                  <div class="text-xs text-text-secondary uppercase tracking-wider mb-0.5">Focus</div>
-                  <div class="text-sm">Full Stack Development</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <i data-lucide="mail" class="w-4 h-4 text-accent mt-0.5"></i>
-                <div>
-                  <div class="text-xs text-text-secondary uppercase tracking-wider mb-0.5">Email</div>
-                  <div class="text-sm break-all">shwetkumar29@gmail.com</div>
-                </div>
-              </div>
-            </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead">
+              I'm a full stack developer with a strong foundation in <span class="highlight">React.js</span>, <span class="highlight">Node.js</span>, and <span class="highlight">MySQL</span>. I enjoy building complete web applications — from pixel-perfect frontends to robust backend APIs with authentication and database design.
+            </p>
+            <p>
+              Currently pursuing my M.Sc. in Computer Science while actively building and deploying projects. I'm drawn to clean architecture, scalable systems, and interfaces that feel effortless to use.
+            </p>
           </div>
+
+          <dl class="facts reveal">
+            <div class="fact">
+              <dt>Location</dt>
+              <dd>Patna, Bihar</dd>
+            </div>
+            <div class="fact">
+              <dt>Education</dt>
+              <dd>M.Sc. CS (Data Analytics)</dd>
+            </div>
+            <div class="fact">
+              <dt>Focus</dt>
+              <dd>Full Stack Development</dd>
+            </div>
+            <div class="fact">
+              <dt>Email</dt>
+              <dd><a href="mailto:shwetkumar29@gmail.com">shwetkumar29@gmail.com</a></dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="section reveal">
-      <div class="max-w-6xl mx-auto px-6">
-        <span class="section-label">Expertise</span>
-        <h2 class="section-title mb-8">Skills &amp; Technologies</h2>
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 — Expertise</span>
+          <h2 class="section-title">Skills &amp; <em>Technologies</em></h2>
+        </div>
 
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div class="card p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center">
-                <i data-lucide="layout" class="w-4 h-4 text-accent"></i>
-              </div>
-              <h3 class="font-display font-semibold text-lg">Frontend</h3>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <h3 class="skill-title">Frontend</h3>
+              <span class="skill-index" aria-hidden="true">01</span>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span>
-              <span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Bootstrap</span>
-              <span class="chip">Tailwind CSS</span><span class="chip">Responsive Design</span>
-            </div>
-          </div>
+            <ul class="chip-list">
+              <li class="chip">HTML5</li>
+              <li class="chip">CSS3</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">React.js</li>
+              <li class="chip">Next.js</li>
+              <li class="chip">Bootstrap</li>
+              <li class="chip">Tailwind CSS</li>
+              <li class="chip">Responsive Design</li>
+            </ul>
+          </article>
 
-          <div class="card p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center">
-                <i data-lucide="server" class="w-4 h-4 text-accent"></i>
-              </div>
-              <h3 class="font-display font-semibold text-lg">Backend</h3>
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <h3 class="skill-title">Backend</h3>
+              <span class="skill-index" aria-hidden="true">02</span>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">REST APIs</span>
-              <span class="chip">JWT Auth</span><span class="chip">bcrypt</span>
-            </div>
-          </div>
+            <ul class="chip-list">
+              <li class="chip">Node.js</li>
+              <li class="chip">Express.js</li>
+              <li class="chip">REST APIs</li>
+              <li class="chip">JWT Auth</li>
+              <li class="chip">bcrypt</li>
+            </ul>
+          </article>
 
-          <div class="card p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center">
-                <i data-lucide="database" class="w-4 h-4 text-accent"></i>
-              </div>
-              <h3 class="font-display font-semibold text-lg">Database</h3>
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <h3 class="skill-title">Database</h3>
+              <span class="skill-index" aria-hidden="true">03</span>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="chip">MongoDB</span><span class="chip">MySQL</span>
-              <span class="chip">Parameterized Queries</span><span class="chip">Transactions</span>
-            </div>
-          </div>
+            <ul class="chip-list">
+              <li class="chip">MongoDB</li>
+              <li class="chip">MySQL</li>
+              <li class="chip">Parameterized Queries</li>
+              <li class="chip">Transactions</li>
+            </ul>
+          </article>
 
-          <div class="card p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center">
-                <i data-lucide="wrench" class="w-4 h-4 text-accent"></i>
-              </div>
-              <h3 class="font-display font-semibold text-lg">Tools &amp; More</h3>
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <h3 class="skill-title">Tools &amp; More</h3>
+              <span class="skill-index" aria-hidden="true">04</span>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Canva</span>
-              <span class="chip">Recharts</span><span class="chip">Netlify</span><span class="chip">Vercel</span>
-              <span class="chip">AI-Assisted Dev</span>
-            </div>
-          </div>
+            <ul class="chip-list">
+              <li class="chip">Git</li>
+              <li class="chip">GitHub</li>
+              <li class="chip">Canva</li>
+              <li class="chip">Recharts</li>
+              <li class="chip">Netlify</li>
+              <li class="chip">Vercel</li>
+              <li class="chip">AI-Assisted Dev</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="section reveal">
-      <div class="max-w-6xl mx-auto px-6">
-        <span class="section-label">Work</span>
-        <h2 class="section-title mb-8">Featured Projects</h2>
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 — Work</span>
+          <h2 class="section-title">Featured <em>Projects</em></h2>
+        </div>
 
-        <div class="space-y-6">
-          <article class="card project-card">
-            <div class="card-header">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
-                  <i data-lucide="sparkles" class="w-4 h-4 text-accent"></i>
-                </div>
-                <div>
-                  <h3 class="font-display font-semibold text-lg">AI Powered Coding Error Finder</h3>
-                  <p class="font-mono text-xs text-text-secondary">2024</p>
-                </div>
+        <div class="projects-list">
+          <article class="project-card reveal">
+            <aside class="project-aside">
+              <div class="project-top">
+                <span class="project-index">01</span>
+                <span class="project-year">2024</span>
               </div>
-              <div class="flex gap-2 flex-wrap">
-                <span class="tag">React.js</span><span class="tag">Express.js</span><span class="tag">Gemini API</span>
+              <div class="project-tags">
+                <span class="tag">React.js</span>
+                <span class="tag">Express.js</span>
+                <span class="tag">Gemini API</span>
               </div>
-            </div>
-            <div class="p-6 md:p-8">
-              <ul class="space-y-2 text-text/80 leading-relaxed list-disc list-inside marker:text-accent">
+              <div class="project-links">
+                <a href="https://github.com/shwet1808/error-finder-" target="_blank" rel="noopener" class="proj-link">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                  Source Code
+                </a>
+                <a href="https://error-finder.vercel.app" target="_blank" rel="noopener" class="proj-link">
+                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                  Live Demo
+                </a>
+              </div>
+            </aside>
+            <div class="project-main">
+              <h3 class="project-title">AI Powered Coding Error Finder</h3>
+              <ul class="project-points">
                 <li>Full-stack app that accepts user-submitted code and returns AI-generated error analysis and improvement suggestions via the Gemini API.</li>
                 <li>RESTful endpoints handle code input, process Gemini API responses, and return structured feedback to the frontend in real time.</li>
                 <li>Deployed on Vercel with a clean, responsive React UI for pasting and analyzing code directly in the browser.</li>
               </ul>
-              <div class="mt-5 flex gap-4">
-                <a href="https://github.com/shwet1808/error-finder-" target="_blank" rel="noopener" class="proj-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-                  Source Code
-                </a>
-                <a href="https://error-finder.vercel.app" target="_blank" rel="noopener" class="proj-link">
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
-                </a>
-              </div>
             </div>
           </article>
 
-          <article class="card project-card">
-            <div class="card-header">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
-                  <i data-lucide="shopping-cart" class="w-4 h-4 text-accent"></i>
-                </div>
-                <div>
-                  <h3 class="font-display font-semibold text-lg">GrocerEase — Full-Stack Grocery ERP</h3>
-                  <p class="font-mono text-xs text-text-secondary">2024</p>
-                </div>
+          <article class="project-card reveal">
+            <aside class="project-aside">
+              <div class="project-top">
+                <span class="project-index">02</span>
+                <span class="project-year">2024</span>
               </div>
-              <div class="flex gap-2 flex-wrap">
-                <span class="tag">Next.js</span><span class="tag">Tailwind</span><span class="tag">Node.js</span><span class="tag">MySQL</span>
+              <div class="project-tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">MySQL</span>
               </div>
-            </div>
-            <div class="p-6 md:p-8">
-              <ul class="space-y-2 text-text/80 leading-relaxed list-disc list-inside marker:text-accent">
+              <div class="project-links">
+                <a href="https://grocerease123.netlify.app" target="_blank" rel="noopener" class="proj-link">
+                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                  Live Demo
+                </a>
+              </div>
+            </aside>
+            <div class="project-main">
+              <h3 class="project-title">GrocerEase — Full-Stack Grocery ERP</h3>
+              <ul class="project-points">
                 <li>Full-stack ERP platform supporting separate customer and admin workflows: browsing, order placement, and inventory management.</li>
                 <li>Role-based access control (Customer, Admin) secured with JWT auth (auto-expiry) and bcrypt password hashing.</li>
                 <li>Admin analytics dashboard built with Recharts — real-time revenue, profit, order trends, and automated low-stock alerts under 10 units.</li>
                 <li>Backend engineered with parameterized SQL queries, transactions with rollback support, and row-level locking for concurrent orders.</li>
                 <li>Full admin CRUD for the product catalog and order management, plus a customer CRM view with role-based usage metrics.</li>
               </ul>
-              <div class="mt-5 flex gap-4">
-                <a href="https://grocerease123.netlify.app" target="_blank" rel="noopener" class="proj-link">
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
-                </a>
-              </div>
             </div>
           </article>
         </div>
@@ -324,87 +358,111 @@
     </section>
 
     <!-- Education -->
-    <section id="education" class="section reveal">
-      <div class="max-w-6xl mx-auto px-6">
-        <span class="section-label">Qualifications</span>
-        <h2 class="section-title mb-8">Education</h2>
-
-        <div class="relative pl-8 border-l border-border space-y-10">
-          <div class="edu-item">
-            <span class="edu-dot"></span>
-            <p class="font-mono text-xs text-accent mb-1">2026 — 2028</p>
-            <h3 class="font-display font-semibold text-lg">M.Sc. in Computer Science (Data Analytics)</h3>
-            <p class="text-text-secondary text-sm mb-2">Pondicherry University (A Central University)</p>
-            <p class="text-text/70 text-sm leading-relaxed mb-3">Pursuing postgraduate studies under NEP 2020.</p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="chip text-[0.65rem] py-1 px-2">Algorithms</span>
-              <span class="chip text-[0.65rem] py-1 px-2">Data Engineering</span>
-              <span class="chip text-[0.65rem] py-1 px-2">AI &amp; ML</span>
-              <span class="chip text-[0.65rem] py-1 px-2">Deep Learning</span>
-              <span class="chip text-[0.65rem] py-1 px-2">Data Visualization</span>
-            </div>
-          </div>
-
-          <div class="edu-item">
-            <span class="edu-dot"></span>
-            <p class="font-mono text-xs text-accent mb-1">2023 — 2026</p>
-            <h3 class="font-display font-semibold text-lg">B.Sc. in Information Technology</h3>
-            <p class="text-text-secondary text-sm mb-2">A.N. College, Patna</p>
-            <p class="text-text/70 text-sm leading-relaxed">Relevant coursework: Data Structures, Web Technologies, DBMS, Operating Systems, and Computer Architecture.</p>
-          </div>
-
-          <div class="edu-item">
-            <span class="edu-dot"></span>
-            <p class="font-mono text-xs text-accent mb-1">2021 — 2023</p>
-            <h3 class="font-display font-semibold text-lg">Class 12 — Science Stream (PCM)</h3>
-            <p class="text-text-secondary text-sm mb-2">St. Xavier's High School, Patna</p>
-            <p class="text-text/70 text-sm leading-relaxed">Completed Intermediate with Physics, Chemistry, and Mathematics.</p>
-          </div>
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 — Qualifications</span>
+          <h2 class="section-title">Education</h2>
         </div>
+
+        <ol class="timeline">
+          <li class="edu-item reveal">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <p class="edu-period">2026 — 2028</p>
+            <div class="edu-body">
+              <h3 class="edu-title">M.Sc. in Computer Science (Data Analytics)</h3>
+              <p class="edu-school">Pondicherry University (A Central University)</p>
+              <p class="edu-note">Pursuing postgraduate studies under NEP 2020.</p>
+              <ul class="chip-list chip-list-sm">
+                <li class="chip">Algorithms</li>
+                <li class="chip">Data Engineering</li>
+                <li class="chip">AI &amp; ML</li>
+                <li class="chip">Deep Learning</li>
+                <li class="chip">Data Visualization</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="edu-item reveal">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <p class="edu-period">2023 — 2026</p>
+            <div class="edu-body">
+              <h3 class="edu-title">B.Sc. in Information Technology</h3>
+              <p class="edu-school">A.N. College, Patna</p>
+              <p class="edu-note">Relevant coursework: Data Structures, Web Technologies, DBMS, Operating Systems, and Computer Architecture.</p>
+            </div>
+          </li>
+
+          <li class="edu-item reveal">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <p class="edu-period">2021 — 2023</p>
+            <div class="edu-body">
+              <h3 class="edu-title">Class 12 — Science Stream (PCM)</h3>
+              <p class="edu-school">St. Xavier's High School, Patna</p>
+              <p class="edu-note">Completed Intermediate with Physics, Chemistry, and Mathematics.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section reveal">
-      <div class="max-w-6xl mx-auto px-6">
-        <span class="section-label">Contact</span>
-        <h2 class="section-title mb-8">Let's connect</h2>
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 — Contact</span>
+          <h2 class="section-title">Let's <em>connect</em></h2>
+        </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="card p-6 md:p-8">
-            <p class="text-xs text-text-secondary mb-5 uppercase tracking-wider font-mono">Reach me directly</p>
-            <ul class="space-y-4">
-              <li><a href="mailto:shwetkumar29@gmail.com" class="contact-row"><i data-lucide="mail" class="w-4 h-4 text-accent"></i>shwetkumar29@gmail.com</a></li>
-              <li><a href="tel:+916206689448" class="contact-row"><i data-lucide="phone" class="w-4 h-4 text-accent"></i>+91 6206689448</a></li>
-              <li><a href="https://github.com/shwet1808" target="_blank" rel="noopener" class="contact-row">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-accent"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-                github.com/shwet1808
-              </a></li>
-              <li><a href="https://www.linkedin.com/in/shwet-kumar-518b52339/" target="_blank" rel="noopener" class="contact-row">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-accent"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                linkedin.com/in/shwet-kumar
-              </a></li>
+        <div class="contact-grid">
+          <div class="panel contact-info reveal">
+            <p class="panel-label">Reach me directly</p>
+            <ul class="contact-list">
+              <li>
+                <a href="mailto:shwetkumar29@gmail.com" class="contact-row">
+                  <i data-lucide="mail" aria-hidden="true"></i>shwetkumar29@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+916206689448" class="contact-row">
+                  <i data-lucide="phone" aria-hidden="true"></i>+91 6206689448
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/shwet1808" target="_blank" rel="noopener" class="contact-row">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                  github.com/shwet1808
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/shwet-kumar-518b52339/" target="_blank" rel="noopener" class="contact-row">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  linkedin.com/in/shwet-kumar
+                </a>
+              </li>
             </ul>
           </div>
 
-          <form id="contact-form" class="card p-6 md:p-8" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-            <p class="text-xs text-text-secondary mb-5 uppercase tracking-wider font-mono">Send a message</p>
-            <div class="mb-4">
-              <label for="name" class="form-label">Name</label>
-              <input type="text" id="name" name="name" required class="form-input" placeholder="Your name">
+          <form id="contact-form" class="panel contact-form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <p class="panel-label">Send a message</p>
+            <div class="form-fields">
+              <div class="form-field">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" id="name" name="name" required class="form-input" placeholder="Your name" autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" required class="form-input" placeholder="you@example.com" autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" required rows="4" class="form-input" placeholder="What are you looking to build?"></textarea>
+              </div>
             </div>
-            <div class="mb-4">
-              <label for="email" class="form-label">Email</label>
-              <input type="email" id="email" name="email" required class="form-input" placeholder="you@example.com">
-            </div>
-            <div class="mb-5">
-              <label for="message" class="form-label">Message</label>
-              <textarea id="message" name="message" required rows="4" class="form-input resize-none" placeholder="What are you looking to build?"></textarea>
-            </div>
-            <button type="submit" class="btn-primary w-full justify-center">
-              <i data-lucide="send" class="w-4 h-4"></i> Send Message
+            <button type="submit" class="btn btn-solid btn-submit">
+              <i data-lucide="send" aria-hidden="true"></i> Send Message
             </button>
-            <p id="form-status" class="mt-3 text-sm font-mono hidden"></p>
+            <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
       </div>
@@ -412,48 +470,46 @@
   </main>
 
   <!-- Footer -->
-  <footer class="py-8">
-    <div class="footer-divider mb-8"></div>
-    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-text-secondary text-sm">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <p>&copy; <span id="year"></span> Shwet Kumar</p>
-      <p class="flex items-center gap-1.5 text-xs font-mono">Built with <i data-lucide="heart" class="w-3.5 h-3.5 text-accent"></i> HTML &middot; CSS &middot; JS</p>
+      <p>Built with <i data-lucide="heart" aria-hidden="true"></i> HTML &middot; CSS &middot; JS</p>
     </div>
   </footer>
 
   <!-- AI Chat Toggle Button -->
-  <button id="ai-chat-toggle" aria-label="Open AI Assistant">
-    <span class="pulse-ring"></span>
-    <i data-lucide="message-circle" class="w-6 h-6 relative z-10"></i>
+  <button id="ai-chat-toggle" type="button" aria-label="Open AI Assistant">
+    <i data-lucide="message-circle" aria-hidden="true"></i>
   </button>
 
   <!-- AI Chat Panel -->
-  <div id="ai-chat-panel">
+  <div id="ai-chat-panel" role="dialog" aria-label="Ask about Shwet">
     <div class="chat-header">
       <div class="chat-header-title">
-        <span class="chat-header-dot"></span>
+        <span class="chat-header-dot" aria-hidden="true"></span>
         <span>Ask about Shwet</span>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="ai-settings-btn" class="p-1.5 rounded-md text-text-secondary hover:text-accent transition-colors" title="Settings">
-          <i data-lucide="settings" class="w-4 h-4"></i>
+      <div class="chat-header-actions">
+        <button type="button" id="ai-settings-btn" class="chat-icon-btn" title="Settings" aria-label="API key settings">
+          <i data-lucide="settings" aria-hidden="true"></i>
         </button>
-        <button id="ai-close-btn" class="p-1.5 rounded-md text-text-secondary hover:text-red-400 transition-colors" title="Close">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button type="button" id="ai-close-btn" class="chat-icon-btn chat-icon-btn--danger" title="Close" aria-label="Close chat">
+          <i data-lucide="x" aria-hidden="true"></i>
         </button>
       </div>
     </div>
 
-    <!-- API Key Pane (hidden by default) -->
-    <div id="ai-key-pane" class="hidden flex-col items-center justify-center p-6 text-center bg-surface absolute inset-0 z-20">
-      <i data-lucide="key" class="w-8 h-8 text-accent mb-3"></i>
-      <h3 class="font-display font-semibold text-base mb-2">API Key Required</h3>
-      <p class="text-text-secondary text-xs max-w-sm mb-4">Enter your Google Gemini API Key. Stored in your browser's localStorage.</p>
-      <div class="w-full max-w-xs space-y-3">
-        <input type="password" id="ai-key-input" class="form-input text-sm text-center" placeholder="AIzaSy...">
-        <a href="https://aistudio.google.com/" target="_blank" rel="noopener" class="text-[10px] text-accent hover:underline block">Get a free key from Google AI Studio</a>
-        <div class="flex gap-2">
-          <button id="ai-key-save" class="btn-primary flex-1 justify-center py-2 text-xs">Save Key</button>
-          <button id="ai-key-cancel" class="btn-outline flex-1 justify-center py-2 text-xs">Cancel</button>
+    <!-- API Key Pane -->
+    <div id="ai-key-pane" hidden>
+      <i data-lucide="key" class="key-icon" aria-hidden="true"></i>
+      <h3 class="key-title">API Key Required</h3>
+      <p class="key-text">Enter your Google Gemini API Key. Stored in your browser's localStorage.</p>
+      <div class="key-form">
+        <input type="password" id="ai-key-input" class="form-input" placeholder="AIzaSy..." aria-label="Gemini API key">
+        <a href="https://aistudio.google.com/" target="_blank" rel="noopener" class="key-link">Get a free key from Google AI Studio</a>
+        <div class="key-actions">
+          <button type="button" id="ai-key-save" class="btn btn-solid btn-sm">Save Key</button>
+          <button type="button" id="ai-key-cancel" class="btn btn-line btn-sm">Cancel</button>
         </div>
       </div>
     </div>
@@ -463,16 +519,16 @@
     </div>
 
     <div class="chat-suggestions" id="ai-suggestions">
-      <button class="chat-suggestion" data-q="What are Shwet's main skills?">Skills</button>
-      <button class="chat-suggestion" data-q="Tell me about Shwet's projects">Projects</button>
-      <button class="chat-suggestion" data-q="What is Shwet's education background?">Education</button>
-      <button class="chat-suggestion" data-q="How can I contact Shwet?">Contact</button>
+      <button type="button" class="chat-suggestion" data-q="What are Shwet's main skills?">Skills</button>
+      <button type="button" class="chat-suggestion" data-q="Tell me about Shwet's projects">Projects</button>
+      <button type="button" class="chat-suggestion" data-q="What is Shwet's education background?">Education</button>
+      <button type="button" class="chat-suggestion" data-q="How can I contact Shwet?">Contact</button>
     </div>
 
     <form id="ai-chat-form" class="chat-input-wrap">
-      <input type="text" id="ai-chat-input" autocomplete="off" class="chat-input" placeholder="Ask a question...">
-      <button type="submit" class="chat-send" title="Send">
-        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+      <input type="text" id="ai-chat-input" autocomplete="off" class="chat-input" placeholder="Ask a question..." aria-label="Ask a question">
+      <button type="submit" class="chat-send" title="Send" aria-label="Send message">
+        <i data-lucide="arrow-up" aria-hidden="true"></i>
       </button>
     </form>
   </div>

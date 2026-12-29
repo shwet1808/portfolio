@@ -1,5 +1,44 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Theme toggle (dark default, persisted in localStorage)
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const THEME_KEY = 'theme';
+  const THEME_COLORS = { dark: '#0b0e11', light: '#fafaf9' };
+
+  function applyTheme(theme) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    if (themeMeta) themeMeta.setAttribute('content', THEME_COLORS[next]);
+    if (themeToggle) {
+      const target = next === 'dark' ? 'light' : 'dark';
+      const label = `Switch to ${target} theme`;
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+    }
+  }
+
+  function getStoredTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  }
+
+  applyTheme(root.dataset.theme || getStoredTheme());
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {}
+    });
+  }
+
   // Init Lucide icons
   if (window.lucide) lucide.createIcons();
 
@@ -7,129 +46,116 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Typing effect
-  const typedEl = document.getElementById('typed-text');
+  // Subtle reveal on scroll
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bio = 'Full stack developer building with React, Node.js and MySQL — focused on clean UI, real APIs and scalable systems.';
+  const revealEls = document.querySelectorAll('.reveal');
 
-  if (typedEl) {
-    if (prefersReducedMotion) {
-      typedEl.textContent = bio;
-    } else {
-      let i = 0;
-      (function type() {
-        if (i <= bio.length) {
-          typedEl.textContent = bio.slice(0, i++);
-          setTimeout(type, 20);
-        }
-      })();
-    }
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
   }
 
-  // Scroll reveal
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        revealObserver.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  // Scroll-spy
+  // Scroll-spy navigation
   const navLinks = document.querySelectorAll('.nav-link');
-  const navObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const link = document.querySelector(`.nav-link[data-tab="${e.target.id}"]`);
-      if (link) {
-        navLinks.forEach(l => l.classList.remove('active-nav'));
-        link.classList.add('active-nav');
-      }
-    });
-  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-  document.querySelectorAll('main section[id]').forEach(s => navObserver.observe(s));
-
-  // Card spotlight
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
+  const sections = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window && sections.length) {
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const activeLink = document.querySelector(`.nav-link[data-tab="${entry.target.id}"]`);
+        if (!activeLink) return;
+        navLinks.forEach(link => link.classList.remove('active-nav'));
+        activeLink.classList.add('active-nav');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    sections.forEach(section => navObserver.observe(section));
+  }
 
   // Mobile menu
   const trigger = document.getElementById('mobile-menu-trigger');
   const dropdown = document.getElementById('mobile-dropdown');
-  if (trigger && dropdown) {
-    trigger.addEventListener('click', () => {
-      dropdown.classList.toggle('active');
-      const icon = trigger.querySelector('[data-lucide]');
-      if (icon) {
-        icon.setAttribute('data-lucide', dropdown.classList.contains('active') ? 'x' : 'menu');
-        if (window.lucide) lucide.createIcons();
-      }
-    });
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        dropdown.classList.remove('active');
-        const icon = trigger.querySelector('[data-lucide]');
-        if (icon) {
-          icon.setAttribute('data-lucide', 'menu');
-          if (window.lucide) lucide.createIcons();
-        }
-      });
-    });
-  }
 
-  // Theme toggle
-  const themeToggle = document.getElementById('theme-toggle');
-  const currentTheme = localStorage.getItem('theme') || 'dark';
-  if (currentTheme === 'light') document.body.classList.add('light-theme');
-  updateThemeIcon(currentTheme === 'light');
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      document.body.classList.toggle('light-theme');
-      const isLight = document.body.classList.contains('light-theme');
-      localStorage.setItem('theme', isLight ? 'light' : 'dark');
-      updateThemeIcon(isLight);
-    });
-  }
-
-  function updateThemeIcon(isLight) {
-    if (!themeToggle) return;
-    const icon = themeToggle.querySelector('[data-lucide]');
+  function setMenuState(open) {
+    if (!trigger || !dropdown) return;
+    dropdown.classList.toggle('active', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    const icon = trigger.querySelector('[data-lucide]');
     if (icon) {
-      icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+      icon.setAttribute('data-lucide', open ? 'x' : 'menu');
       if (window.lucide) lucide.createIcons();
     }
+  }
+
+  if (trigger && dropdown) {
+    trigger.addEventListener('click', () => {
+      setMenuState(!dropdown.classList.contains('active'));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && dropdown.classList.contains('active')) setMenuState(false);
+    });
+
+    document.addEventListener('click', e => {
+      if (!dropdown.classList.contains('active')) return;
+      if (dropdown.contains(e.target) || trigger.contains(e.target)) return;
+      setMenuState(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 880 && dropdown.classList.contains('active')) setMenuState(false);
+    });
   }
 
   // Contact form
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
   if (form) {
+    const showStatus = (message, state) => {
+      if (!status) return;
+      status.hidden = false;
+      status.textContent = message;
+      status.dataset.state = state;
+    };
+
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (form.action.includes('YOUR_FORM_ID')) {
-        if (status) { status.classList.remove('hidden'); status.textContent = 'Form not configured yet. Email me directly.'; status.style.color = '#F85149'; }
+        showStatus('Form not configured yet. Email me directly.', 'error');
         return;
       }
       const btn = form.querySelector('button[type="submit"]');
       const original = btn.innerHTML;
-      btn.disabled = true; btn.innerHTML = 'Sending…';
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
       try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        if (status) status.classList.remove('hidden');
-        if (res.ok) { if (status) { status.textContent = 'Message sent!'; status.style.color = '#3FB950'; } form.reset(); }
-        else { if (status) { status.textContent = 'Something went wrong. Email me directly.'; status.style.color = '#F85149'; } }
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (res.ok) {
+          showStatus('Message sent!', 'success');
+          form.reset();
+        } else {
+          showStatus('Something went wrong. Email me directly.', 'error');
+        }
       } catch {
-        if (status) { status.classList.remove('hidden'); status.textContent = 'Network error. Email me directly.'; status.style.color = '#F85149'; }
+        showStatus('Network error. Email me directly.', 'error');
       } finally {
-        btn.disabled = false; btn.innerHTML = original;
+        btn.disabled = false;
+        btn.innerHTML = original;
         if (window.lucide) lucide.createIcons();
       }
     });

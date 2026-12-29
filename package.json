@@ -1,0 +1,10 @@
+{
+  "name": "shwet-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Shwet Kumar — Full Stack Developer",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+    
+  }
+}

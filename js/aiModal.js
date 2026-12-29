@@ -28,21 +28,23 @@ function initAIChat() {
 
   closeBtn?.addEventListener('click', () => panel.classList.remove('open'));
 
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && panel.classList.contains('open')) panel.classList.remove('open');
+  });
+
   function showKeyPane() {
     if (!keyPane) return;
-    keyPane.classList.remove('hidden');
-    keyPane.classList.add('flex');
+    keyPane.hidden = false;
     if (keyInput) { keyInput.value = getKey(); keyInput.focus(); }
   }
 
   function hideKeyPane() {
     if (!keyPane) return;
-    keyPane.classList.add('hidden');
-    keyPane.classList.remove('flex');
+    keyPane.hidden = true;
   }
 
   settingsBtn?.addEventListener('click', () => {
-    if (keyPane?.classList.contains('hidden')) showKeyPane();
+    if (keyPane?.hidden) showKeyPane();
     else hideKeyPane();
   });
 
@@ -172,8 +174,8 @@ function initAIChat() {
 
   function formatResponse(text) {
     let s = escapeHTML(text);
-    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" class="text-accent underline">$1</a>');
-    s = s.replace(/`([^`]+)`/g, '<code class="bg-white/5 px-1 rounded text-accent text-xs">$1</code>');
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
     s = s.replace(/^\s*[-*]\s+(.*)$/gm, '• $1');
     return s.replace(/\n/g, '<br>');
   }
