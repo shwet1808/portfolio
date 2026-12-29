@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const THEME_KEY = 'theme';
-  const THEME_COLORS = { dark: '#0b0e11', light: '#fafaf9' };
+  const THEME_COLORS = { dark: '#0b0e11', light: '#f6f7f5' };
 
   function applyTheme(theme) {
     const next = theme === 'light' ? 'light' : 'dark';
@@ -19,15 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function getStoredTheme() {
-    try {
-      return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  }
-
-  applyTheme(root.dataset.theme || getStoredTheme());
+  applyTheme(root.dataset.theme);
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
@@ -38,9 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch {}
     });
   }
-
-  // lucide icons
-  if (window.lucide) lucide.createIcons();
 
   // footer year
   const yearEl = document.getElementById('year');
@@ -87,11 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!trigger || !dropdown) return;
     dropdown.classList.toggle('active', open);
     trigger.setAttribute('aria-expanded', String(open));
-    const icon = trigger.querySelector('[data-lucide]');
-    if (icon) {
-      icon.setAttribute('data-lucide', open ? 'x' : 'menu');
-      if (window.lucide) lucide.createIcons();
-    }
   }
 
   if (trigger && dropdown) {
@@ -157,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
       } finally {
         btn.disabled = false;
         btn.innerHTML = original;
-        if (window.lucide) lucide.createIcons();
       }
     });
   }

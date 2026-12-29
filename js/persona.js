@@ -14,19 +14,16 @@ window.PERSONA_DATA = {
       degree: "M.Sc. CS (Data Analytics)",
       institution: "Pondicherry University",
       period: "2026–2028",
-      status: "Pursuing",
     },
     {
       degree: "B.Sc. IT",
       institution: "A.N. College, Patna",
       period: "2023–2026",
-      status: "Completed",
     },
     {
       degree: "Class 12 (PCM)",
       institution: "St. Xavier's High School, Patna",
       period: "2021–2023",
-      status: "Completed",
     },
   ],
 
@@ -51,15 +48,12 @@ window.PERSONA_DATA = {
       tech: "React.js, Express.js, Gemini API",
       summary:
         "Full-stack app that analyzes user-submitted code using Gemini API and returns error analysis with improvement suggestions in real time. Deployed on Vercel.",
-      live: "https://error-finder.vercel.app",
-      repo: "https://github.com/shwet1808/error-finder-",
     },
     {
       name: "GrocerEase — Grocery ERP",
       tech: "Next.js, Tailwind, Node.js, MySQL",
       summary:
         "Full-stack ERP with customer/admin workflows, JWT role-based auth, Recharts analytics dashboard, parameterized SQL, transactions, and row-level locking.",
-      live: "https://grocerease123.netlify.app",
     },
   ],
 

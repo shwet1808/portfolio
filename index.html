@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
 
   <script>
     (function () {
@@ -23,21 +23,42 @@
       root.dataset.theme = theme;
     })();
   </script>
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
+  <!-- icon sprite -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-arrow-down-right" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7v10H7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  </svg>
+
   <!-- header -->
-  <header id="site-header" class="site-header">
+  <header class="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand" aria-label="Shwet Kumar — Home">
         <span class="brand-mark" aria-hidden="true">SK</span>
         <span class="brand-name">Shwet Kumar</span>
       </a>
 
-      <nav class="nav-desktop" id="tabnav" aria-label="Primary">
+      <nav class="nav-desktop" aria-label="Primary">
         <a href="#home" data-tab="home" class="nav-link active-nav">Home</a>
         <a href="#about" data-tab="about" class="nav-link">About</a>
         <a href="#skills" data-tab="skills" class="nav-link">Skills</a>
@@ -48,12 +69,13 @@
 
       <div class="header-actions">
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
-          <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
-          <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          <svg class="icon theme-icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon theme-icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
         </button>
 
         <button id="mobile-menu-trigger" class="menu-trigger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-dropdown">
-          <i data-lucide="menu"></i>
+          <svg class="icon menu-icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon menu-icon-close" aria-hidden="true"><use href="#i-x"></use></svg>
         </button>
       </div>
     </div>
@@ -79,7 +101,7 @@
         <div class="hero-grid">
 
           <article class="hero-intro reveal">
-            <div class="hero-intro-top">
+            <div>
               <div class="hero-meta">
                 <p class="availability">
                   <span class="status-dot" aria-hidden="true"></span>
@@ -102,10 +124,10 @@
 
               <div class="hero-actions">
                 <a href="#projects" class="btn btn-solid">
-                  View Work <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+                  View Work <svg class="icon" aria-hidden="true"><use href="#i-arrow-down-right"></use></svg>
                 </a>
                 <a href="#contact" class="btn btn-line">
-                  Say Hello <i data-lucide="arrow-right" aria-hidden="true"></i>
+                  Say Hello <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                 </a>
               </div>
             </div>
@@ -113,37 +135,36 @@
             <div class="hero-foot">
               <div class="hero-socials">
                 <a href="https://github.com/shwet1808" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                  <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   <span>GitHub</span>
                 </a>
                 <a href="https://www.linkedin.com/in/shwet-kumar-518b52339/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                   <span>LinkedIn</span>
                 </a>
                 <a href="mailto:shwetkumar29@gmail.com" class="social-link" aria-label="Email">
-                  <i data-lucide="mail" aria-hidden="true"></i>
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
                   <span>Email</span>
                 </a>
               </div>
               <span class="hero-loc">
-                <i data-lucide="map-pin" aria-hidden="true"></i>Patna, India
+                <svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Patna, India
               </span>
             </div>
           </article>
 
           <aside class="hero-bento" aria-label="Quick facts">
-            <div class="tile tile-monogram reveal">
+            <div class="tile tile-terminal reveal">
               <div class="terminal-bar" aria-hidden="true">
                 <span class="terminal-dots"><i></i><i></i><i></i></span>
-                <span class="terminal-title">shwet@portfolio:~</span>
+                <span class="terminal-title">dev.js</span>
               </div>
               <div class="terminal-body">
-                <p class="terminal-cmd" aria-hidden="true"><span class="terminal-prompt">$</span> whoami</p>
-                <span class="monogram" aria-hidden="true">SK<span>.</span><i class="monogram-cursor"></i></span>
-                <div class="terminal-meta">
-                  <span class="tile-label">Full Stack Developer</span>
-                  <span class="monogram-meta">Patna, Bihar, India</span>
-                </div>
+                <pre class="terminal-code"><code><span class="tk-kw">const</span> dev = {
+  name: <span class="tk-str">"Shwet Kumar"</span>,
+  role: <span class="tk-str">"Full Stack Developer"</span>
+};
+<span class="tk-comment">// Patna, Bihar, India</span></code></pre>
               </div>
             </div>
 
@@ -304,11 +325,11 @@
               </div>
               <div class="project-links">
                 <a href="https://github.com/shwet1808/error-finder-" target="_blank" rel="noopener" class="proj-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                  <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   Source Code
                 </a>
                 <a href="https://error-finder.vercel.app" target="_blank" rel="noopener" class="proj-link">
-                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
                   Live Demo
                 </a>
               </div>
@@ -337,7 +358,7 @@
               </div>
               <div class="project-links">
                 <a href="https://grocerease123.netlify.app" target="_blank" rel="noopener" class="proj-link">
-                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
                   Live Demo
                 </a>
               </div>
@@ -369,7 +390,7 @@
           <li class="edu-item reveal">
             <span class="edu-dot" aria-hidden="true"></span>
             <p class="edu-period">2026 — 2028</p>
-            <div class="edu-body">
+            <div>
               <h3 class="edu-title">M.Sc. in Computer Science (Data Analytics)</h3>
               <p class="edu-school">Pondicherry University (A Central University)</p>
               <p class="edu-note">Pursuing postgraduate studies under NEP 2020.</p>
@@ -386,7 +407,7 @@
           <li class="edu-item reveal">
             <span class="edu-dot" aria-hidden="true"></span>
             <p class="edu-period">2023 — 2026</p>
-            <div class="edu-body">
+            <div>
               <h3 class="edu-title">B.Sc. in Information Technology</h3>
               <p class="edu-school">A.N. College, Patna</p>
               <p class="edu-note">Relevant coursework: Data Structures, Web Technologies, DBMS, Operating Systems, and Computer Architecture.</p>
@@ -396,7 +417,7 @@
           <li class="edu-item reveal">
             <span class="edu-dot" aria-hidden="true"></span>
             <p class="edu-period">2021 — 2023</p>
-            <div class="edu-body">
+            <div>
               <h3 class="edu-title">Class 12 — Science Stream (PCM)</h3>
               <p class="edu-school">St. Xavier's High School, Patna</p>
               <p class="edu-note">Completed Intermediate with Physics, Chemistry, and Mathematics.</p>
@@ -415,35 +436,35 @@
         </div>
 
         <div class="contact-grid">
-          <div class="panel contact-info reveal">
+          <div class="panel reveal">
             <p class="panel-label">Reach me directly</p>
             <ul class="contact-list">
               <li>
                 <a href="mailto:shwetkumar29@gmail.com" class="contact-row">
-                  <i data-lucide="mail" aria-hidden="true"></i>shwetkumar29@gmail.com
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>shwetkumar29@gmail.com
                 </a>
               </li>
               <li>
                 <a href="tel:+916206689448" class="contact-row">
-                  <i data-lucide="phone" aria-hidden="true"></i>+91 6206689448
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>+91 6206689448
                 </a>
               </li>
               <li>
                 <a href="https://github.com/shwet1808" target="_blank" rel="noopener" class="contact-row">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                  <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   github.com/shwet1808
                 </a>
               </li>
               <li>
                 <a href="https://www.linkedin.com/in/shwet-kumar-518b52339/" target="_blank" rel="noopener" class="contact-row">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                   linkedin.com/in/shwet-kumar
                 </a>
               </li>
             </ul>
           </div>
 
-          <form id="contact-form" class="panel contact-form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <form id="contact-form" class="panel reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
             <p class="panel-label">Send a message</p>
             <div class="form-fields">
               <div class="form-field">
@@ -460,7 +481,7 @@
               </div>
             </div>
             <button type="submit" class="btn btn-solid btn-submit">
-              <i data-lucide="send" aria-hidden="true"></i> Send Message
+              <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg> Send Message
             </button>
             <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
           </form>
@@ -473,13 +494,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span id="year"></span> Shwet Kumar</p>
-      <p>Built with <i data-lucide="heart" aria-hidden="true"></i> HTML &middot; CSS &middot; JS</p>
+      <p>Built with <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg> HTML &middot; CSS &middot; JS</p>
     </div>
   </footer>
 
   <!-- AI chat toggle -->
   <button id="ai-chat-toggle" type="button" aria-label="Open AI Assistant">
-    <i data-lucide="message-circle" aria-hidden="true"></i>
+    <svg class="icon" aria-hidden="true"><use href="#i-message-circle"></use></svg>
   </button>
 
   <!-- AI chat panel -->
@@ -491,17 +512,17 @@
       </div>
       <div class="chat-header-actions">
         <button type="button" id="ai-settings-btn" class="chat-icon-btn" title="Settings" aria-label="API key settings">
-          <i data-lucide="settings" aria-hidden="true"></i>
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
         </button>
         <button type="button" id="ai-close-btn" class="chat-icon-btn chat-icon-btn--danger" title="Close" aria-label="Close chat">
-          <i data-lucide="x" aria-hidden="true"></i>
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
         </button>
       </div>
     </div>
 
     <!-- API key pane -->
     <div id="ai-key-pane" hidden>
-      <i data-lucide="key" class="key-icon" aria-hidden="true"></i>
+      <svg class="icon key-icon" aria-hidden="true"><use href="#i-key"></use></svg>
       <h3 class="key-title">API Key Required</h3>
       <p class="key-text">Enter your Google Gemini API Key. Stored in your browser's localStorage.</p>
       <div class="key-form">
@@ -528,14 +549,14 @@
     <form id="ai-chat-form" class="chat-input-wrap">
       <input type="text" id="ai-chat-input" autocomplete="off" class="chat-input" placeholder="Ask a question..." aria-label="Ask a question">
       <button type="submit" class="chat-send" title="Send" aria-label="Send message">
-        <i data-lucide="arrow-up" aria-hidden="true"></i>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
       </button>
     </form>
   </div>
 
-  <script src="js/persona.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/aiModal.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/persona.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/aiModal.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
