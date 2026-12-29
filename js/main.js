@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Theme toggle (dark default, persisted in localStorage)
+  // theme: default dark, saved in localStorage
   const root = document.documentElement;
   const themeToggle = document.getElementById('theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -39,14 +39,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Init Lucide icons
+  // lucide icons
   if (window.lucide) lucide.createIcons();
 
-  // Dynamic year
+  // footer year
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Subtle reveal on scroll
+  // reveal on scroll
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealEls = document.querySelectorAll('.reveal');
 
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach(el => revealObserver.observe(el));
   }
 
-  // Scroll-spy navigation
+  // scroll-spy nav
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('main section[id]');
   if ('IntersectionObserver' in window && sections.length) {
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach(section => navObserver.observe(section));
   }
 
-  // Mobile menu
+  // mobile menu
   const trigger = document.getElementById('mobile-menu-trigger');
   const dropdown = document.getElementById('mobile-dropdown');
 
@@ -114,11 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('resize', () => {
+      // close at desktop breakpoint (matches CSS)
       if (window.innerWidth >= 880 && dropdown.classList.contains('active')) setMenuState(false);
     });
   }
 
-  // Contact form
+  // contact form
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
   if (form) {
@@ -161,6 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Init AI Chat
+  // AI chat
   if (typeof window.initAIChat === 'function') window.initAIChat();
 });

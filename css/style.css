@@ -1,8 +1,4 @@
-/* ==========================================================================
-   Shwet Kumar — Portfolio
-   Clean developer theme: monospace accents, hairline grid, terminal details.
-   All colors are CSS variables; theme switches via html[data-theme].
-   ========================================================================== */
+/* Portfolio theme. All colors are CSS variables; html[data-theme] switches them. */
 
 :root,
 html[data-theme="dark"] {
@@ -44,7 +40,7 @@ html[data-theme="dark"] {
   --hover-bg: rgba(230, 237, 243, 0.08);
   --code-bg: rgba(230, 237, 243, 0.1);
 
-  /* Terminal is intentionally dark in both themes. */
+  /* terminal stays dark in both themes */
   --terminal-bg: #0a0d10;
   --terminal-border: rgba(230, 237, 243, 0.12);
   --terminal-text: #e6edf3;
@@ -182,7 +178,7 @@ section[id] {
   }
 }
 
-/* ── Header ─────────────────────────────────────────────────────────────── */
+/* header */
 
 .site-header {
   position: sticky;
@@ -350,7 +346,7 @@ html[data-theme="light"] .theme-icon-moon {
   }
 }
 
-/* ── Mobile menu ────────────────────────────────────────────────────────── */
+/* mobile menu */
 
 .mobile-menu {
   position: fixed;
@@ -412,7 +408,7 @@ html[data-theme="light"] .theme-icon-moon {
   color: var(--accent-ink);
 }
 
-/* ── Buttons ────────────────────────────────────────────────────────────── */
+/* buttons */
 
 .btn {
   display: inline-flex;
@@ -474,7 +470,7 @@ html[data-theme="light"] .theme-icon-moon {
   font-size: 0.73rem;
 }
 
-/* ── Hero ───────────────────────────────────────────────────────────────── */
+/* hero */
 
 .hero {
   padding: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(3rem, 6vw, 4.75rem);
@@ -685,7 +681,7 @@ html[data-theme="light"] .theme-icon-moon {
   color: var(--accent-ink);
 }
 
-/* ── Hero bento ─────────────────────────────────────────────────────────── */
+/* hero tiles */
 
 .hero-bento {
   display: grid;
@@ -771,7 +767,7 @@ html[data-theme="light"] .theme-icon-moon {
   flex-direction: column;
 }
 
-/* Terminal profile tile */
+/* terminal tile */
 
 .tile-monogram {
   grid-column: 1 / -1;
@@ -918,7 +914,7 @@ html[data-theme="light"] .theme-icon-moon {
   }
 }
 
-/* ── Sections & headings ────────────────────────────────────────────────── */
+/* sections */
 
 .section {
   padding: clamp(3.5rem, 7vw, 5.5rem) 0;
@@ -967,7 +963,7 @@ html[data-theme="light"] .theme-icon-moon {
   color: var(--accent-ink);
 }
 
-/* ── About ──────────────────────────────────────────────────────────────── */
+/* about */
 
 .about-grid {
   display: grid;
@@ -1056,7 +1052,7 @@ html[data-theme="light"] .theme-icon-moon {
   border-color: var(--accent-ink);
 }
 
-/* ── Skills ─────────────────────────────────────────────────────────────── */
+/* skills */
 
 .skills-grid {
   display: grid;
@@ -1141,7 +1137,7 @@ html[data-theme="light"] .theme-icon-moon {
   font-size: 0.67rem;
 }
 
-/* ── Projects ───────────────────────────────────────────────────────────── */
+/* projects */
 
 .projects-list {
   display: flex;
@@ -1303,7 +1299,7 @@ html[data-theme="light"] .theme-icon-moon {
   color: var(--accent-ink);
 }
 
-/* ── Education ──────────────────────────────────────────────────────────── */
+/* education */
 
 .timeline {
   margin: 0;
@@ -1383,7 +1379,7 @@ html[data-theme="light"] .theme-icon-moon {
   }
 }
 
-/* ── Contact ────────────────────────────────────────────────────────────── */
+/* contact */
 
 .contact-grid {
   display: grid;
@@ -1532,7 +1528,7 @@ textarea.form-input {
   color: var(--error);
 }
 
-/* ── Footer ─────────────────────────────────────────────────────────────── */
+/* footer */
 
 .site-footer {
   padding: 2rem 0 5.5rem;
@@ -1563,7 +1559,7 @@ textarea.form-input {
   color: var(--accent-ink);
 }
 
-/* ── AI chat widget ─────────────────────────────────────────────────────── */
+/* AI chat */
 
 #ai-chat-toggle {
   position: fixed;
@@ -1966,7 +1962,7 @@ textarea.form-input {
   }
 }
 
-/* ── Scroll reveal (subtle) ─────────────────────────────────────────────── */
+/* scroll reveal */
 
 .js .reveal {
   opacity: 0;
